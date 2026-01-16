@@ -4,6 +4,9 @@ import './App.css';
 
 // Import page components
 import HomePage from './pages/HomePage';
+import Meetings from './pages/Meetings';
+import NewMeeting from './pages/NewMeeting';
+import Inbox from './pages/Inbox';
 
 // Section 1 Imports
 import S1Overview from './pages/section1/S1Overview';
@@ -24,8 +27,17 @@ import S1Gate1Review from './pages/section1/S1Gate1Review';
 // Section 2 Imports
 import S2Overview from './pages/section2/S2Overview';
 import S2DFMEA from './pages/section2/S2DFMEA';
-import S2DFMA from './pages/section2/S2DFMA';
+import DFMEAList from './pages/section2/dfmea/DFMEAList';
+import DFMEAEditor from './pages/section2/dfmea/DFMEAEditor';
+import DFMEAActionTracker from './pages/section2/dfmea/DFMEAActionTracker';
+import DFMEAApproval from './pages/section2/dfmea/DFMEAApproval';
+import DFMAChecklist from './pages/section2/dfma/DFMAChecklist';
+import DFMAChecklistEditor from './pages/section2/dfma/DFMAChecklistEditor';
+import DFMAFindingsRegister from './pages/section2/dfma/DFMAFindingsRegister';
 import S2DesignVerification from './pages/section2/S2DesignVerification';
+import DVPlanList from './pages/section2/dv/DVPlanList';
+import DVTestCaseEditor from './pages/section2/dv/DVTestCaseEditor';
+import DVCoverageMatrix from './pages/section2/dv/DVCoverageMatrix';
 import S2DesignReview from './pages/section2/S2DesignReview';
 import S2PrototypeControlPlan from './pages/section2/S2PrototypeControlPlan';
 import S2EngineeringDrawings from './pages/section2/S2EngineeringDrawings';
@@ -79,6 +91,9 @@ function App() {
         <div className="flex-1 overflow-auto bg-white">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/meetings" element={<Meetings />} />
+            <Route path="/meetings/new" element={<NewMeeting />} />
+            <Route path="/inbox" element={<Inbox />} />
 
             {/* Section 1 Routes */}
             <Route path="/section1/overview" element={<S1Overview />} />
@@ -98,9 +113,17 @@ function App() {
 
             {/* Section 2 Routes */}
             <Route path="/section2/overview" element={<S2Overview />} />
-            <Route path="/section2/dfmea" element={<S2DFMEA />} />
-            <Route path="/section2/dfma" element={<S2DFMA />} />
-            <Route path="/section2/design-verification" element={<S2DesignVerification />} />
+            <Route path="/section2/dfmea" element={<DFMEAList />} />
+            <Route path="/section2/dfmea/:id/editor" element={<DFMEAEditor />} />
+            <Route path="/section2/dfmea/:id/approval" element={<DFMEAApproval />} />
+            <Route path="/section2/dfmea/actions" element={<DFMEAActionTracker />} />
+            <Route path="/section2/dfma" element={<DFMAChecklist />} />
+            <Route path="/section2/dfma/:id/checklist" element={<DFMAChecklistEditor />} />
+            <Route path="/section2/dfma/findings" element={<DFMAFindingsRegister />} />
+            <Route path="/section2/design-verification" element={<DVPlanList />} />
+            <Route path="/section2/design-verification/:id/tests" element={<DVTestCaseEditor />} />
+            <Route path="/section2/design-verification/:id/coverage" element={<DVCoverageMatrix />} />
+            <Route path="/section2/design-verification/coverage-matrix" element={<DVCoverageMatrix />} />
             <Route path="/section2/design-review" element={<S2DesignReview />} />
             <Route path="/section2/prototype-control-plan" element={<S2PrototypeControlPlan />} />
             <Route path="/section2/engineering-drawings" element={<S2EngineeringDrawings />} />

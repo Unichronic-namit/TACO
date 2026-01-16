@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Home, Settings, LogOut, ChevronDown, ChevronRight, ChevronLeft, ClipboardList, Wrench, Cog, CheckCircle, BarChart } from 'lucide-react';
+import { Home, Settings, LogOut, ChevronDown, ChevronRight, ChevronLeft, ClipboardList, Wrench, Cog, CheckCircle, BarChart, Mic, Inbox } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 
@@ -141,6 +141,22 @@ const Sidebar = () => {
           label="Home"
           to="/"
           isActive={location.pathname === '/'}
+          isCollapsed={isSidebarCollapsed}
+          onExpand={() => setIsSidebarCollapsed(false)}
+        />
+        <SidebarItem
+          icon={<Mic className="w-4 h-4" />}
+          label="Meetings"
+          to="/meetings"
+          isActive={location.pathname === '/meetings' || location.pathname.startsWith('/meetings/')}
+          isCollapsed={isSidebarCollapsed}
+          onExpand={() => setIsSidebarCollapsed(false)}
+        />
+        <SidebarItem
+          icon={<Inbox className="w-4 h-4" />}
+          label="Inbox"
+          to="/inbox"
+          isActive={location.pathname === '/inbox'}
           isCollapsed={isSidebarCollapsed}
           onExpand={() => setIsSidebarCollapsed(false)}
         />

@@ -1,15 +1,15 @@
-import PlaceholderScreen from '../../components/PlaceholderScreen';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const S2DFMEA = () => {
-  return (
-    <PlaceholderScreen
-      title="S2-01 Design FMEA (DFMEA)"
-      description="Identify and mitigate potential design failure modes"
-      section="Section 2: Product Design and Development"
-      badge="In Development"
-      badgeColor="yellow"
-    />
-  );
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Redirect to the DFMEA List page
+    navigate('/section2/dfmea', { replace: true });
+  }, [navigate]);
+
+  return null;
 };
 
 export default S2DFMEA;
